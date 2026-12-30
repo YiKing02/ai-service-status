@@ -1,0 +1,33 @@
+# Secrets & runtime configuration
+.env
+*.env
+!.env.example
+secrets.env
+secrets.env.*
+/config/pipelines.json
+/config/*.bak*
+/config/*.local.json
+
+# Monitoring data & runtime artifacts
+/data/
+/public/
+*.jsonl
+*.db
+*.sqlite*
+*.log
+*.tar.gz
+*.pem
+*.key
+/ca-certificates.crt
+/service-status
+/backend/service-status
+/backend/backend
+
+# Frontend dependencies & build outputs
+/web/node_modules/
+/web/dist/
+/web/service-status/
+*.tsbuildinfo
+.playwright-cli/
+output/
+__pycache__/

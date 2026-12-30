@@ -1,0 +1,22 @@
+services:
+  service-status:
+    build:
+      context: ./backend
+    image: ai-service-status:local
+    container_name: ai-service-status
+    restart: unless-stopped
+    env_file: ./.env
+    environment:
+      SERVICE_STATUS_CONFIG: /config/pipelines.json
+      SERVICE_STATUS_LISTEN_ADDR: :8080
+      SERVICE_STATUS_DATA_DIR: /data
+      SERVICE_STATUS_PUBLIC_DIR: /public
+    ports:
+      - "127.0.0.1:3011:8080"
+    volumes:
+      - ./config:/config:ro
+      - ./data:/data
+      - ./public:/public:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
